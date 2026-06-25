@@ -1,0 +1,824 @@
+// Version: 4.0.0
+type ActivityEntryId__455612041 = (Principal, Nat);
+type ActivityEntry__497453047 =
+  {
+    activityName : Text;
+    dateKey : Nat;
+    metricType : MetricType__705081674;
+    metricValue : Nat;
+    recordedAt : Nat;
+    userId : Principal
+  };
+type ActivityId__18316313 = Nat;
+type ActivityType__836217946 =
+  {
+    #achievementEarned : {achievementName : Text};
+    #challengeCompleted : {challengeId : Nat; challengeTitle : Text};
+    #challengeJoined : {challengeId : Nat; challengeTitle : Text};
+    #stepsAdded : {dateKey : Nat; steps : Nat}
+  };
+type Activity__298035673 =
+  {
+    activityType : ActivityType__836217946;
+    avatar : ?Text;
+    createdAt : Nat;
+    id : ActivityId__18316313;
+    userId : Principal;
+    username : Text
+  };
+type CategoryId__52626993 = Nat;
+type CategoryId__726836818 = CategoryId__52626993;
+type Category__349932887 =
+  {
+    color : Text;
+    createdAt : Nat;
+    description : Text;
+    icon : Text;
+    id : CategoryId__52626993;
+    isActive : Bool;
+    name : Text;
+    sortOrder : Nat
+  };
+type ChallengeId__43194396 = Nat;
+type ChallengeStatus__48812804 = {#active; #cancelled; #completed};
+type Challenge__908504453 =
+  {
+    categoryId : ?CategoryId__726836818;
+    createdAt : Nat;
+    createdBy : Principal;
+    description : Text;
+    durationDays : Nat;
+    id : ChallengeId__43194396;
+    priceUSD : ?Float;
+    reward : RewardType__305757435;
+    status : ChallengeStatus__48812804;
+    stepGoal : Nat;
+    title : Text
+  };
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type EmailPreferences__489967957 =
+  {
+    challengeCompletion : Bool;
+    challengeInvitation : Bool;
+    milestoneReached : Bool;
+    newFollower : Bool
+  };
+type FollowEntry__750214938 =
+  {createdAt : Nat; followerId : Principal; followingId : Principal};
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type List__529703492<T> =
+  {
+    var blockIndex : Nat__1040412405;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__1040412405
+  };
+type List__560604548<T> = List__529703492<T>;
+type Map__222667396<K, V> = Map__912772452<K, V>;
+type Map__709709801<K, V> =
+  {var root : Node__1000929467<K, V>; var size : Nat__1040412405};
+type Map__912772452<K, V> = Map__709709801<K, V>;
+type MessageId__810287564 = Nat;
+type Message__454780518 =
+  {
+    content : Text;
+    createdAt : Nat;
+    id : MessageId__810287564;
+    senderAvatar : ?Text;
+    senderId : Principal;
+    senderUsername : Text
+  };
+type MetricType__705081674 = {#calories; #miles; #minutes; #reps};
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__452757158 =
+  {
+    challenges :
+      Map__222667396<Nat,
+                      {
+                        createdAt : Nat;
+                        createdBy : Principal;
+                        description : Text;
+                        durationDays : Nat;
+                        id : Nat;
+                        priceUSD : ?Float;
+                        reward : {#badge; #certificate; #points : Nat};
+                        status : {#active; #cancelled; #completed};
+                        stepGoal : Nat;
+                        title : Text
+                      }>;
+    messages :
+      List__560604548<{
+                        content : Text;
+                        createdAt : Nat;
+                        id : Nat;
+                        senderAvatar : ?Text;
+                        senderId : Principal;
+                        senderUsername : Text
+                      }>;
+    nextChallengeId : {var value : Nat};
+    nextMessageId : {var value : Nat};
+    nextPaymentId : {var value : Nat};
+    participants :
+      Map__222667396<(Principal, Nat),
+                      {
+                        challengeId : Nat;
+                        completedAt : ?Nat;
+                        currentSteps : Nat;
+                        joinedAt : Nat;
+                        status : {#completed; #inProgress; #joined};
+                        userId : Principal
+                      }>;
+    payments :
+      Map__222667396<Nat,
+                      {
+                        amountUSD : Float;
+                        challengeId : Nat;
+                        completedAt : ?Nat;
+                        createdAt : Nat;
+                        id : Nat;
+                        status : {#completed; #failed; #pending; #refunded};
+                        stripeSessionId : ?Text;
+                        userId : Principal
+                      }>;
+    stepsMap :
+      Map__222667396<(Principal, Nat),
+                      {
+                        dateKey : Nat;
+                        recordedAt : Nat;
+                        steps : Nat;
+                        userId : Principal
+                      }>;
+    users :
+      Map__222667396<Principal,
+                      {
+                        id : Principal;
+                        profile :
+                          {
+                            avatar : ?Text;
+                            bio : Text;
+                            challengesCompleted : Nat;
+                            createdAt : Nat;
+                            id : Principal;
+                            totalSteps : Nat;
+                            username : Text
+                          };
+                        role : {#admin; #super_admin; #user}
+                      }>
+  };
+type NewActor__770843580 =
+  {
+    activities :
+      List__560604548<{
+                        activityType :
+                          {
+                            #achievementEarned : {achievementName : Text};
+                            #challengeCompleted :
+                              {challengeId : Nat; challengeTitle : Text};
+                            #challengeJoined :
+                              {challengeId : Nat; challengeTitle : Text};
+                            #stepsAdded : {dateKey : Nat; steps : Nat}
+                          };
+                        avatar : ?Text;
+                        createdAt : Nat;
+                        id : Nat;
+                        userId : Principal;
+                        username : Text
+                      }>;
+    activityMap :
+      Map__222667396<(Principal, Nat),
+                      {
+                        activityName : Text;
+                        dateKey : Nat;
+                        metricType : {#calories; #miles; #minutes; #reps};
+                        metricValue : Nat;
+                        recordedAt : Nat;
+                        userId : Principal
+                      }>;
+    categories :
+      Map__222667396<Nat,
+                      {
+                        color : Text;
+                        createdAt : Nat;
+                        description : Text;
+                        icon : Text;
+                        id : Nat;
+                        isActive : Bool;
+                        name : Text;
+                        sortOrder : Nat
+                      }>;
+    challenges : Map__222667396<Nat, NewChallenge__680833898>;
+    emailPreferences :
+      Map__222667396<Principal,
+                      {
+                        challengeCompletion : Bool;
+                        challengeInvitation : Bool;
+                        milestoneReached : Bool;
+                        newFollower : Bool
+                      }>;
+    follows :
+      Map__222667396<(Principal, Principal),
+                      {
+                        createdAt : Nat;
+                        followerId : Principal;
+                        followingId : Principal
+                      }>;
+    messages :
+      List__560604548<{
+                        content : Text;
+                        createdAt : Nat;
+                        id : Nat;
+                        senderAvatar : ?Text;
+                        senderId : Principal;
+                        senderUsername : Text
+                      }>;
+    nextActivityId : {var value : Nat};
+    nextCategoryId : {var value : Nat};
+    nextChallengeId : {var value : Nat};
+    nextMessageId : {var value : Nat};
+    nextNotificationId : {var value : Nat};
+    nextPaymentId : {var value : Nat};
+    notifications :
+      Map__222667396<Nat,
+                      {
+                        createdAt : Nat;
+                        id : Nat;
+                        message : Text;
+                        notificationType :
+                          {
+                            #challengeCompleted;
+                            #challengeJoined;
+                            #mentionInChat;
+                            #milestoneReached;
+                            #newFollower
+                          };
+                        read : Bool;
+                        title : Text;
+                        userId : Principal
+                      }>;
+    participants :
+      Map__222667396<(Principal, Nat),
+                      {
+                        challengeId : Nat;
+                        completedAt : ?Nat;
+                        currentSteps : Nat;
+                        joinedAt : Nat;
+                        status : {#completed; #inProgress; #joined};
+                        userId : Principal
+                      }>;
+    payments :
+      Map__222667396<Nat,
+                      {
+                        amountUSD : Float;
+                        challengeId : Nat;
+                        completedAt : ?Nat;
+                        createdAt : Nat;
+                        id : Nat;
+                        status : {#completed; #failed; #pending; #refunded};
+                        stripeSessionId : ?Text;
+                        userId : Principal
+                      }>;
+    stepsMap :
+      Map__222667396<(Principal, Nat),
+                      {
+                        dateKey : Nat;
+                        recordedAt : Nat;
+                        steps : Nat;
+                        userId : Principal
+                      }>;
+    userActivityCounters : Map__222667396<Principal, Nat>;
+    users :
+      Map__222667396<Principal,
+                      {
+                        id : Principal;
+                        profile :
+                          {
+                            avatar : ?Text;
+                            bio : Text;
+                            challengesCompleted : Nat;
+                            createdAt : Nat;
+                            id : Principal;
+                            totalSteps : Nat;
+                            username : Text
+                          };
+                        role : {#admin; #super_admin; #user}
+                      }>
+  };
+type NewActor__83159919 =
+  {
+    activities :
+      List__560604548<{
+                        activityType :
+                          {
+                            #achievementEarned : {achievementName : Text};
+                            #challengeCompleted :
+                              {challengeId : Nat; challengeTitle : Text};
+                            #challengeJoined :
+                              {challengeId : Nat; challengeTitle : Text};
+                            #stepsAdded : {dateKey : Nat; steps : Nat}
+                          };
+                        avatar : ?Text;
+                        createdAt : Nat;
+                        id : Nat;
+                        userId : Principal;
+                        username : Text
+                      }>;
+    categories :
+      Map__222667396<Nat,
+                      {
+                        color : Text;
+                        createdAt : Nat;
+                        description : Text;
+                        icon : Text;
+                        id : Nat;
+                        isActive : Bool;
+                        name : Text;
+                        sortOrder : Nat
+                      }>;
+    challenges : Map__222667396<Nat, NewChallenge__728877933>;
+    emailPreferences :
+      Map__222667396<Principal,
+                      {
+                        challengeCompletion : Bool;
+                        challengeInvitation : Bool;
+                        milestoneReached : Bool;
+                        newFollower : Bool
+                      }>;
+    follows :
+      Map__222667396<(Principal, Principal),
+                      {
+                        createdAt : Nat;
+                        followerId : Principal;
+                        followingId : Principal
+                      }>;
+    messages :
+      List__560604548<{
+                        content : Text;
+                        createdAt : Nat;
+                        id : Nat;
+                        senderAvatar : ?Text;
+                        senderId : Principal;
+                        senderUsername : Text
+                      }>;
+    nextActivityId : {var value : Nat};
+    nextCategoryId : {var value : Nat};
+    nextChallengeId : {var value : Nat};
+    nextMessageId : {var value : Nat};
+    nextNotificationId : {var value : Nat};
+    nextPaymentId : {var value : Nat};
+    notifications :
+      Map__222667396<Nat,
+                      {
+                        createdAt : Nat;
+                        id : Nat;
+                        message : Text;
+                        notificationType :
+                          {
+                            #challengeCompleted;
+                            #challengeJoined;
+                            #mentionInChat;
+                            #milestoneReached;
+                            #newFollower
+                          };
+                        read : Bool;
+                        title : Text;
+                        userId : Principal
+                      }>;
+    participants :
+      Map__222667396<(Principal, Nat),
+                      {
+                        challengeId : Nat;
+                        completedAt : ?Nat;
+                        currentSteps : Nat;
+                        joinedAt : Nat;
+                        status : {#completed; #inProgress; #joined};
+                        userId : Principal
+                      }>;
+    payments :
+      Map__222667396<Nat,
+                      {
+                        amountUSD : Float;
+                        challengeId : Nat;
+                        completedAt : ?Nat;
+                        createdAt : Nat;
+                        id : Nat;
+                        status : {#completed; #failed; #pending; #refunded};
+                        stripeSessionId : ?Text;
+                        userId : Principal
+                      }>;
+    stepsMap :
+      Map__222667396<(Principal, Nat),
+                      {
+                        dateKey : Nat;
+                        recordedAt : Nat;
+                        steps : Nat;
+                        userId : Principal
+                      }>;
+    users :
+      Map__222667396<Principal,
+                      {
+                        id : Principal;
+                        profile :
+                          {
+                            avatar : ?Text;
+                            bio : Text;
+                            challengesCompleted : Nat;
+                            createdAt : Nat;
+                            id : Principal;
+                            totalSteps : Nat;
+                            username : Text
+                          };
+                        role : {#admin; #super_admin; #user}
+                      }>
+  };
+type NewChallenge__680833898 =
+  {
+    categoryId : ?Nat;
+    createdAt : Nat;
+    createdBy : Principal;
+    description : Text;
+    durationDays : Nat;
+    id : Nat;
+    priceUSD : ?Float;
+    reward : {#badge; #certificate; #points : Nat};
+    status : {#active; #cancelled; #completed};
+    stepGoal : Nat;
+    title : Text
+  };
+type NewChallenge__728877933 =
+  {
+    categoryId : ?Nat;
+    createdAt : Nat;
+    createdBy : Principal;
+    description : Text;
+    durationDays : Nat;
+    id : Nat;
+    priceUSD : ?Float;
+    reward : {#badge; #certificate; #points : Nat};
+    status : {#active; #cancelled; #completed};
+    stepGoal : Nat;
+    title : Text
+  };
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type NotificationId__261776522 = Nat;
+type NotificationType__908192046 =
+  {
+    #challengeCompleted;
+    #challengeJoined;
+    #mentionInChat;
+    #milestoneReached;
+    #newFollower
+  };
+type Notification__264708741 =
+  {
+    createdAt : Nat;
+    id : NotificationId__261776522;
+    message : Text;
+    notificationType : NotificationType__908192046;
+    read : Bool;
+    title : Text;
+    userId : Principal
+  };
+type OldActor__197657706 = {};
+type OldActor__812555049 =
+  {
+    challenges : Map__222667396<Nat, OldChallenge__916624322>;
+    messages :
+      List__560604548<{
+                        content : Text;
+                        createdAt : Nat;
+                        id : Nat;
+                        senderAvatar : ?Text;
+                        senderId : Principal;
+                        senderUsername : Text
+                      }>;
+    nextChallengeId : {var value : Nat};
+    nextMessageId : {var value : Nat};
+    nextPaymentId : {var value : Nat};
+    participants :
+      Map__222667396<(Principal, Nat),
+                      {
+                        challengeId : Nat;
+                        completedAt : ?Nat;
+                        currentSteps : Nat;
+                        joinedAt : Nat;
+                        status : {#completed; #inProgress; #joined};
+                        userId : Principal
+                      }>;
+    payments :
+      Map__222667396<Nat,
+                      {
+                        amountUSD : Float;
+                        challengeId : Nat;
+                        completedAt : ?Nat;
+                        createdAt : Nat;
+                        id : Nat;
+                        status : {#completed; #failed; #pending; #refunded};
+                        stripeSessionId : ?Text;
+                        userId : Principal
+                      }>;
+    stepsMap :
+      Map__222667396<(Principal, Nat),
+                      {
+                        dateKey : Nat;
+                        recordedAt : Nat;
+                        steps : Nat;
+                        userId : Principal
+                      }>;
+    users :
+      Map__222667396<Principal,
+                      {
+                        id : Principal;
+                        profile :
+                          {
+                            avatar : ?Text;
+                            bio : Text;
+                            challengesCompleted : Nat;
+                            createdAt : Nat;
+                            id : Principal;
+                            totalSteps : Nat;
+                            username : Text
+                          };
+                        role : {#admin; #super_admin; #user}
+                      }>
+  };
+type OldActor__887311691 =
+  {
+    activities :
+      List__560604548<{
+                        activityType :
+                          {
+                            #achievementEarned : {achievementName : Text};
+                            #challengeCompleted :
+                              {challengeId : Nat; challengeTitle : Text};
+                            #challengeJoined :
+                              {challengeId : Nat; challengeTitle : Text};
+                            #stepsAdded : {dateKey : Nat; steps : Nat}
+                          };
+                        avatar : ?Text;
+                        createdAt : Nat;
+                        id : Nat;
+                        userId : Principal;
+                        username : Text
+                      }>;
+    categories :
+      Map__222667396<Nat,
+                      {
+                        color : Text;
+                        createdAt : Nat;
+                        description : Text;
+                        icon : Text;
+                        id : Nat;
+                        isActive : Bool;
+                        name : Text;
+                        sortOrder : Nat
+                      }>;
+    challenges : Map__222667396<Nat, OldChallenge__834355603>;
+    emailPreferences :
+      Map__222667396<Principal,
+                      {
+                        challengeCompletion : Bool;
+                        challengeInvitation : Bool;
+                        milestoneReached : Bool;
+                        newFollower : Bool
+                      }>;
+    follows :
+      Map__222667396<(Principal, Principal),
+                      {
+                        createdAt : Nat;
+                        followerId : Principal;
+                        followingId : Principal
+                      }>;
+    messages :
+      List__560604548<{
+                        content : Text;
+                        createdAt : Nat;
+                        id : Nat;
+                        senderAvatar : ?Text;
+                        senderId : Principal;
+                        senderUsername : Text
+                      }>;
+    nextActivityId : {var value : Nat};
+    nextCategoryId : {var value : Nat};
+    nextChallengeId : {var value : Nat};
+    nextMessageId : {var value : Nat};
+    nextNotificationId : {var value : Nat};
+    nextPaymentId : {var value : Nat};
+    notifications :
+      Map__222667396<Nat,
+                      {
+                        createdAt : Nat;
+                        id : Nat;
+                        message : Text;
+                        notificationType :
+                          {
+                            #challengeCompleted;
+                            #challengeJoined;
+                            #mentionInChat;
+                            #milestoneReached;
+                            #newFollower
+                          };
+                        read : Bool;
+                        title : Text;
+                        userId : Principal
+                      }>;
+    participants :
+      Map__222667396<(Principal, Nat),
+                      {
+                        challengeId : Nat;
+                        completedAt : ?Nat;
+                        currentSteps : Nat;
+                        joinedAt : Nat;
+                        status : {#completed; #inProgress; #joined};
+                        userId : Principal
+                      }>;
+    payments :
+      Map__222667396<Nat,
+                      {
+                        amountUSD : Float;
+                        challengeId : Nat;
+                        completedAt : ?Nat;
+                        createdAt : Nat;
+                        id : Nat;
+                        status : {#completed; #failed; #pending; #refunded};
+                        stripeSessionId : ?Text;
+                        userId : Principal
+                      }>;
+    stepsMap :
+      Map__222667396<(Principal, Nat),
+                      {
+                        dateKey : Nat;
+                        recordedAt : Nat;
+                        steps : Nat;
+                        userId : Principal
+                      }>;
+    users :
+      Map__222667396<Principal,
+                      {
+                        id : Principal;
+                        profile :
+                          {
+                            avatar : ?Text;
+                            bio : Text;
+                            challengesCompleted : Nat;
+                            createdAt : Nat;
+                            id : Principal;
+                            totalSteps : Nat;
+                            username : Text
+                          };
+                        role : {#admin; #super_admin; #user}
+                      }>
+  };
+type OldChallenge__834355603 =
+  {
+    categoryId : ?Nat;
+    createdAt : Nat;
+    createdBy : Principal;
+    description : Text;
+    durationDays : Nat;
+    id : Nat;
+    priceUSD : ?Float;
+    reward : {#badge; #certificate; #points : Nat};
+    status : {#active; #cancelled; #completed};
+    stepGoal : Nat;
+    title : Text
+  };
+type OldChallenge__916624322 =
+  {
+    createdAt : Nat;
+    createdBy : Principal;
+    description : Text;
+    durationDays : Nat;
+    id : Nat;
+    priceUSD : ?Float;
+    reward : {#badge; #certificate; #points : Nat};
+    status : {#active; #cancelled; #completed};
+    stepGoal : Nat;
+    title : Text
+  };
+type ParticipantStatus__744715119 = {#completed; #inProgress; #joined};
+type Participant__715967921 =
+  {
+    challengeId : ChallengeId__43194396;
+    completedAt : ?Nat;
+    currentSteps : Nat;
+    joinedAt : Nat;
+    status : ParticipantStatus__744715119;
+    userId : Principal
+  };
+type PaymentId__1028426357 = Nat;
+type PaymentStatus__296016569 = {#completed; #failed; #pending; #refunded};
+type Payment__149302498 =
+  {
+    amountUSD : Float;
+    challengeId : ChallengeId__43194396;
+    completedAt : ?Nat;
+    createdAt : Nat;
+    id : PaymentId__1028426357;
+    status : PaymentStatus__296016569;
+    stripeSessionId : ?Text;
+    userId : Principal
+  };
+type RewardType__305757435 = {#badge; #certificate; #points : Nat};
+type Role__490071529 = {#admin; #super_admin; #user};
+type StepEntryId__496396246 = (Principal, Nat);
+type StepEntry__985619758 =
+  {dateKey : Nat; recordedAt : Nat; steps : Nat; userId : Principal};
+type UserProfile__775633023 =
+  {
+    avatar : ?Text;
+    bio : Text;
+    challengesCompleted : Nat;
+    createdAt : Nat;
+    id : Principal;
+    totalSteps : Nat;
+    username : Text
+  };
+type User__455962502 =
+  {id : Principal; profile : UserProfile__775633023; role : Role__490071529};
+{
+  "20250625_000000" : (_old : OldActor__197657706) -> NewActor__452757158;
+  "20250625_000001" : (old : OldActor__812555049) -> NewActor__83159919;
+  "20250625_000002" : (old : OldActor__887311691) -> NewActor__770843580
+}
+actor  {
+  stable activities :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?Activity__298035673]];
+      var elementIndex : Nat__1040412405
+    };
+  stable activityMap :
+    {
+      var root :
+        Node__1000929467<ActivityEntryId__455612041, ActivityEntry__497453047>;
+      var size : Nat__1040412405
+    };
+  stable categories :
+    {
+      var root : Node__1000929467<CategoryId__52626993, Category__349932887>;
+      var size : Nat__1040412405
+    };
+  stable challenges :
+    {
+      var root : Node__1000929467<ChallengeId__43194396, Challenge__908504453>;
+      var size : Nat__1040412405
+    };
+  stable emailPreferences :
+    {
+      var root : Node__1000929467<Principal, EmailPreferences__489967957>;
+      var size : Nat__1040412405
+    };
+  stable follows :
+    {
+      var root :
+        Node__1000929467<(Principal, Principal), FollowEntry__750214938>;
+      var size : Nat__1040412405
+    };
+  stable messages :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?Message__454780518]];
+      var elementIndex : Nat__1040412405
+    };
+  stable nextActivityId : {var value : Nat};
+  stable nextCategoryId : {var value : Nat};
+  stable nextChallengeId : {var value : Nat};
+  stable nextMessageId : {var value : Nat};
+  stable nextNotificationId : {var value : Nat};
+  stable nextPaymentId : {var value : Nat};
+  stable notifications :
+    {
+      var root :
+        Node__1000929467<NotificationId__261776522, Notification__264708741>;
+      var size : Nat__1040412405
+    };
+  stable participants :
+    {
+      var root :
+        Node__1000929467<(Principal, ChallengeId__43194396),
+                          Participant__715967921>;
+      var size : Nat__1040412405
+    };
+  stable payments :
+    {
+      var root : Node__1000929467<PaymentId__1028426357, Payment__149302498>;
+      var size : Nat__1040412405
+    };
+  stable stepsMap :
+    {
+      var root :
+        Node__1000929467<StepEntryId__496396246, StepEntry__985619758>;
+      var size : Nat__1040412405
+    };
+  stable userActivityCounters :
+    {var root : Node__1000929467<Principal, Nat>; var size : Nat__1040412405};
+  stable users :
+    {
+      var root : Node__1000929467<Principal, User__455962502>;
+      var size : Nat__1040412405
+    }
+};

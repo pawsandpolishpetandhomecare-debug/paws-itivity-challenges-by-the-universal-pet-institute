@@ -1,0 +1,393 @@
+type WeeklySummary = 
+ record {
+   dailyBreakdown: vec StepSummary;
+   totalSteps: nat;
+   weekEnd: nat;
+   weekStart: nat;
+ };
+type UserProfile = 
+ record {
+   avatar: opt text;
+   bio: text;
+   challengesCompleted: nat;
+   createdAt: nat;
+   id: principal;
+   totalSteps: nat;
+   username: text;
+ };
+type User = 
+ record {
+   id: principal;
+   profile: UserProfile;
+   role: Role;
+ };
+type StepSummary = 
+ record {
+   dateKey: nat;
+   steps: nat;
+ };
+type StepEntry = 
+ record {
+   dateKey: nat;
+   recordedAt: nat;
+   steps: nat;
+   userId: principal;
+ };
+type Role = 
+ variant {
+   admin;
+   super_admin;
+   user;
+ };
+type RewardType = 
+ variant {
+   badge;
+   certificate;
+   points: nat;
+ };
+type PaymentSummary = 
+ record {
+   completedPayments: nat;
+   failedPayments: nat;
+   pendingPayments: nat;
+   refundedPayments: nat;
+   totalPayments: nat;
+   totalRevenueUSD: float64;
+ };
+type PaymentStatus = 
+ variant {
+   completed;
+   failed;
+   pending;
+   refunded;
+ };
+type PaymentId = nat;
+type Payment = 
+ record {
+   amountUSD: float64;
+   challengeId: ChallengeId;
+   completedAt: opt nat;
+   createdAt: nat;
+   id: PaymentId;
+   status: PaymentStatus;
+   stripeSessionId: opt text;
+   userId: principal;
+ };
+type ParticipantStatus = 
+ variant {
+   completed;
+   inProgress;
+   joined;
+ };
+type Participant = 
+ record {
+   challengeId: ChallengeId;
+   completedAt: opt nat;
+   currentSteps: nat;
+   joinedAt: nat;
+   status: ParticipantStatus;
+   userId: principal;
+ };
+type PaginatedNotifications = 
+ record {
+   hasMore: bool;
+   notifications: vec Notification;
+   totalCount: nat;
+ };
+type PaginatedMessages = 
+ record {
+   hasMore: bool;
+   messages: vec Message;
+   totalCount: nat;
+ };
+type NotificationType = 
+ variant {
+   challengeCompleted;
+   challengeJoined;
+   mentionInChat;
+   milestoneReached;
+   newFollower;
+ };
+type NotificationId = nat;
+type Notification = 
+ record {
+   createdAt: nat;
+   id: NotificationId;
+   message: text;
+   notificationType: NotificationType;
+   read: bool;
+   title: text;
+   userId: principal;
+ };
+type MetricType = 
+ variant {
+   calories;
+   miles;
+   minutes;
+   reps;
+ };
+type MessageId = nat;
+type Message = 
+ record {
+   content: text;
+   createdAt: nat;
+   id: MessageId;
+   senderAvatar: opt text;
+   senderId: principal;
+   senderUsername: text;
+ };
+type LeaderboardEntry = 
+ record {
+   avatar: opt text;
+   medal: opt variant {
+                bronze;
+                gold;
+                silver;
+              };
+   progressPercentage: nat;
+   rank: nat;
+   stepCount: nat;
+   userId: principal;
+   username: text;
+ };
+type Leaderboard = 
+ record {
+   challengeId: nat;
+   entries: vec LeaderboardEntry;
+   totalParticipants: nat;
+ };
+type FollowEntry = 
+ record {
+   createdAt: nat;
+   followerId: principal;
+   followingId: principal;
+ };
+type FeedResult = 
+ record {
+   activities: vec Activity;
+   hasMore: bool;
+ };
+type EmailPreferences = 
+ record {
+   challengeCompletion: bool;
+   challengeInvitation: bool;
+   milestoneReached: bool;
+   newFollower: bool;
+ };
+type ChallengeWithParticipants = 
+ record {
+   challenge: Challenge;
+   participantCount: nat;
+   participants: vec Participant;
+ };
+type ChallengeStatus = 
+ variant {
+   active;
+   cancelled;
+   completed;
+ };
+type ChallengeId = nat;
+type Challenge = 
+ record {
+   categoryId: opt CategoryId;
+   createdAt: nat;
+   createdBy: principal;
+   description: text;
+   durationDays: nat;
+   id: ChallengeId;
+   priceUSD: opt float64;
+   reward: RewardType;
+   status: ChallengeStatus;
+   stepGoal: nat;
+   title: text;
+ };
+type CategoryId = nat;
+type Category = 
+ record {
+   color: text;
+   createdAt: nat;
+   description: text;
+   icon: text;
+   id: CategoryId;
+   isActive: bool;
+   name: text;
+   sortOrder: nat;
+ };
+type ActivityType = 
+ variant {
+   achievementEarned: record {achievementName: text;};
+   challengeCompleted: record {
+                         challengeId: nat;
+                         challengeTitle: text;
+                       };
+   challengeJoined: record {
+                      challengeId: nat;
+                      challengeTitle: text;
+                    };
+   stepsAdded: record {
+                 dateKey: nat;
+                 steps: nat;
+               };
+ };
+type ActivityTotal = 
+ record {
+   activityName: text;
+   metricType: MetricType;
+   totalMetricValue: nat;
+ };
+type ActivityId = nat;
+type ActivityEntry = 
+ record {
+   activityName: text;
+   dateKey: nat;
+   metricType: MetricType;
+   metricValue: nat;
+   recordedAt: nat;
+   userId: principal;
+ };
+type Activity = 
+ record {
+   activityType: ActivityType;
+   avatar: opt text;
+   createdAt: nat;
+   id: ActivityId;
+   userId: principal;
+   username: text;
+ };
+service : {
+  __activities: (io: opt nat, count: opt nat) -> (vec Activity) query;
+  __activityMap: () -> (reserved) query;
+  __categories: (ko: opt CategoryId, count: opt nat) ->
+   (vec record {
+          CategoryId;
+          Category;
+        }) query;
+  __challenges: (ko: opt ChallengeId, count: opt nat) ->
+   (vec record {
+          ChallengeId;
+          Challenge;
+        }) query;
+  __emailPreferences: (ko: opt principal, count: opt nat) ->
+   (vec record {
+          principal;
+          EmailPreferences;
+        }) query;
+  __follows: () -> (reserved) query;
+  __messages: (io: opt nat, count: opt nat) -> (vec Message) query;
+  __nextActivityId: () -> (reserved) query;
+  __nextCategoryId: () -> (reserved) query;
+  __nextChallengeId: () -> (reserved) query;
+  __nextMessageId: () -> (reserved) query;
+  __nextNotificationId: () -> (reserved) query;
+  __nextPaymentId: () -> (reserved) query;
+  __notifications: (ko: opt NotificationId, count: opt nat) ->
+   (vec record {
+          NotificationId;
+          Notification;
+        }) query;
+  __participants: () -> (reserved) query;
+  __payments: (ko: opt PaymentId, count: opt nat) ->
+   (vec record {
+          PaymentId;
+          Payment;
+        }) query;
+  __stepsMap: () -> (reserved) query;
+  __userActivityCounters: (ko: opt principal, count: opt nat) ->
+   (vec record {
+          principal;
+          nat;
+        }) query;
+  __users: (ko: opt principal, count: opt nat) ->
+   (vec record {
+          principal;
+          User;
+        }) query;
+  addActivityEntry: (activityName: text, metricType: MetricType, metricValue:
+   nat, dateKey: nat) -> (ActivityEntry);
+  addSteps: (dateKey: nat, steps: nat) -> (StepEntry);
+  confirmPayment: (paymentId: PaymentId, stripeSessionId: text) ->
+   (opt Payment);
+  createCategory: (name: text, description: text, color: text, icon: 
+   text, sortOrder: nat) -> (Category);
+  createChallenge: (title: text, description: text, stepGoal: nat,
+   durationDays: nat, reward: RewardType, priceUSD: opt float64, categoryId:
+   opt ChallengeId) -> (Challenge);
+  createNotification: (userId: principal, notificationType: NotificationType,
+   title: text, message: text) -> (Notification);
+  createPaymentForChallenge: (challengeId: ChallengeId, amountUSD:
+   float64) -> (Payment);
+  deleteCategory: (id: CategoryId) -> (bool);
+  deleteChallenge: (id: ChallengeId) -> (bool);
+  deleteMessage: (messageId: MessageId) -> (bool);
+  demoteUser: (userId: principal) -> (User);
+  followUser: (userId: principal) -> (FollowEntry);
+  getAllMyActivityTotals: () -> (vec ActivityTotal) query;
+  getAllPayments: () -> (vec Payment) query;
+  getCategory: (id: CategoryId) -> (opt Category) query;
+  getChallenge: (id: ChallengeId) -> (opt Challenge) query;
+  getChallengePayments: (challengeId: ChallengeId) -> (vec Payment) query;
+  getChallengeWithParticipants: (id: ChallengeId) ->
+   (opt ChallengeWithParticipants) query;
+  getFollowerCount: (userId: principal) -> (nat) query;
+  getFollowers: (userId: principal) -> (vec principal) query;
+  getFollowing: (userId: principal) -> (vec principal) query;
+  getFollowingCount: (userId: principal) -> (nat) query;
+  getLeaderboard: (challengeId: ChallengeId) -> (opt Leaderboard) query;
+  getLeaderboardTop3: (challengeId: ChallengeId) ->
+   (opt vec LeaderboardEntry) query;
+  getMe: () -> (opt User) query;
+  getMessageCount: () -> (nat) query;
+  getMessages: (offset: nat, limit: nat) -> (PaginatedMessages) query;
+  getMyActivityEntries: () -> (vec ActivityEntry) query;
+  getMyEmailPreferences: () -> (EmailPreferences) query;
+  getMyFeed: (offset: nat, limit: nat) -> (FeedResult) query;
+  getMyNotifications: (offset: nat, limit: nat) ->
+   (PaginatedNotifications) query;
+  getMyPaymentHistory: () -> (vec Payment) query;
+  getMyProfile: () -> (opt User) query;
+  getMyProgress: (challengeId: ChallengeId) -> (opt Participant) query;
+  getPayment: (paymentId: PaymentId) -> (opt Payment) query;
+  getPaymentSummary: () -> (PaymentSummary) query;
+  getStepsForDate: (dateKey: nat) -> (opt StepEntry) query;
+  getStepsForDateRange: (startDate: nat, endDate: nat) ->
+   (vec StepSummary) query;
+  getTotalActivityByName: (activityName: text) -> (nat) query;
+  getTotalSteps: () -> (nat) query;
+  getUnreadNotificationCount: () -> (nat) query;
+  getUser: (id: principal) -> (opt User) query;
+  getUserFeed: (userId: principal, offset: nat, limit: nat) ->
+   (FeedResult) query;
+  getUserProfile: (userId: principal) -> (opt User) query;
+  getWeeklySummary: (weekStart: nat, weekEnd: nat) -> (WeeklySummary) query;
+  hasPaidForChallenge: (challengeId: ChallengeId) -> (bool) query;
+  isFollowing: (userId: principal) -> (bool) query;
+  joinChallenge: (challengeId: ChallengeId) -> (Participant);
+  listActiveCategories: () -> (vec Category) query;
+  listCategories: () -> (vec Category) query;
+  listChallengeParticipants: (challengeId: ChallengeId) ->
+   (vec Participant) query;
+  listChallenges: () -> (vec Challenge) query;
+  listChallengesByCategory: (categoryId: ChallengeId) ->
+   (vec Challenge) query;
+  listMyChallenges: () -> (vec Participant) query;
+  listUsers: () -> (vec User) query;
+  markAllNotificationsAsRead: () -> (nat);
+  markNotificationAsRead: (notificationId: NotificationId) ->
+   (opt Notification);
+  promoteUser: (userId: principal) -> (User);
+  recordActivity: (username: text, avatar: opt text, activityType:
+   ActivityType) -> (Activity);
+  register: (username: text) -> (User);
+  sendMessage: (content: text) -> (Message);
+  unfollowUser: (userId: principal) -> (bool);
+  updateCategory: (id: CategoryId, name: opt text, description: opt text,
+   color: opt text, icon: opt text, sortOrder: opt nat, isActive:
+   opt bool) -> (opt Category);
+  updateMyEmailPreferences: (challengeInvitation: opt bool,
+   challengeCompletion: opt bool, milestoneReached: opt bool, newFollower:
+   opt bool) -> (EmailPreferences);
+  updateMyProfile: (username: opt text, bio: opt text, avatar: opt text) ->
+   (User);
+  updateProgress: (challengeId: ChallengeId, steps: nat) -> (opt Participant);
+  whoami: () -> (principal) query;
+}

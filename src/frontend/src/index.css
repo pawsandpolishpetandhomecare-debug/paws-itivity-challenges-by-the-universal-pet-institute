@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @font-face {
+    font-family: "Space Grotesk";
+    src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "DM Sans";
+    src: url("/assets/fonts/DMSans.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  :root {
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.75rem;
+
+    --background: 0.99 0.005 330;
+    --foreground: 0.15 0.015 330;
+    --card: 1.0 0.0 0;
+    --card-foreground: 0.15 0.015 330;
+    --popover: 1.0 0.0 0;
+    --popover-foreground: 0.15 0.015 330;
+
+    --primary: 0.62 0.24 345;
+    --primary-foreground: 0.98 0.005 345;
+
+    --secondary: 0.95 0.01 330;
+    --secondary-foreground: 0.25 0.015 330;
+    --muted: 0.94 0.01 330;
+    --muted-foreground: 0.5 0.012 330;
+
+    --accent: 0.75 0.18 75;
+    --accent-foreground: 0.15 0.02 75;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 25;
+    --success: 0.6 0.18 150;
+    --warning: 0.72 0.15 85;
+
+    --border: 0.9 0.01 330;
+    --input: 0.9 0.01 330;
+    --ring: 0.62 0.24 345;
+
+    --chart-1: 0.62 0.24 345;
+    --chart-2: 0.75 0.18 75;
+    --chart-3: 0.6 0.18 150;
+    --chart-4: 0.72 0.15 85;
+    --chart-5: 0.55 0.22 25;
+
+    --sidebar: 0.98 0.005 330;
+    --sidebar-foreground: 0.15 0.015 330;
+    --sidebar-primary: 0.62 0.24 345;
+    --sidebar-primary-foreground: 0.98 0.005 345;
+    --sidebar-accent: 0.95 0.01 330;
+    --sidebar-accent-foreground: 0.25 0.015 330;
+    --sidebar-border: 0.9 0.01 330;
+    --sidebar-ring: 0.62 0.24 345;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      oklch(0.62 0.24 345),
+      oklch(0.75 0.18 345)
+    );
+    --gradient-subtle: linear-gradient(
+      135deg,
+      oklch(0.95 0.01 330),
+      oklch(0.9 0.01 330)
+    );
+    --gradient-leaderboard: linear-gradient(
+      135deg,
+      oklch(0.62 0.22 345),
+      oklch(0.52 0.18 345)
+    );
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-subtle: 0 1px 3px 0 oklch(0.15 0.01 330 / 0.08);
+    --shadow-elevated: 0 4px 12px -2px oklch(0.15 0.01 330 / 0.12), 0 2px 4px
+      -2px oklch(0.15 0.01 330 / 0.06);
+    --shadow-glow: 0 0 12px oklch(0.62 0.24 345 / 0.25);
+  }
+
+  .dark {
+    --background: 0.0 0.0 0;
+    --foreground: 0.95 0.0 0;
+    --card: 0.08 0.0 0;
+    --card-foreground: 0.95 0.0 0;
+    --popover: 0.12 0.0 0;
+    --popover-foreground: 0.95 0.0 0;
+
+    --primary: 0.62 0.24 345;
+    --primary-foreground: 0.98 0.005 345;
+
+    --secondary: 0.18 0.0 0;
+    --secondary-foreground: 0.85 0.0 0;
+    --muted: 0.18 0.0 0;
+    --muted-foreground: 0.55 0.0 0;
+
+    --accent: 0.62 0.24 345;
+    --accent-foreground: 0.98 0.005 345;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.145 0.015 22;
+    --success: 0.6 0.16 150;
+    --warning: 0.72 0.15 85;
+
+    --border: 0.22 0.0 0;
+    --input: 0.22 0.0 0;
+    --ring: 0.62 0.24 345;
+
+    --chart-1: 0.62 0.24 345;
+    --chart-2: 0.62 0.18 345;
+    --chart-3: 0.6 0.16 150;
+    --chart-4: 0.72 0.15 85;
+    --chart-5: 0.65 0.19 22;
+
+    --sidebar: 0.08 0.0 0;
+    --sidebar-foreground: 0.95 0.0 0;
+    --sidebar-primary: 0.62 0.24 345;
+    --sidebar-primary-foreground: 0.98 0.005 345;
+    --sidebar-accent: 0.18 0.0 0;
+    --sidebar-accent-foreground: 0.85 0.0 0;
+    --sidebar-border: 0.22 0.0 0;
+    --sidebar-ring: 0.62 0.24 345;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      oklch(0.62 0.24 345),
+      oklch(0.75 0.18 345)
+    );
+    --gradient-subtle: linear-gradient(
+      135deg,
+      oklch(0.18 0.0 0),
+      oklch(0.08 0.0 0)
+    );
+    --gradient-leaderboard: linear-gradient(
+      135deg,
+      oklch(0.62 0.22 345),
+      oklch(0.52 0.18 345)
+    );
+    --shadow-subtle: 0 1px 3px 0 oklch(0.0 0.0 0 / 0.2);
+    --shadow-elevated: 0 4px 12px -2px oklch(0.0 0.0 0 / 0.3), 0 2px 4px -2px
+      oklch(0.0 0.0 0 / 0.15);
+    --shadow-glow: 0 0 12px oklch(0.62 0.24 345 / 0.25);
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  .gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+  .gradient-leaderboard {
+    background: var(--gradient-leaderboard);
+  }
+  .shadow-subtle {
+    box-shadow: var(--shadow-subtle);
+  }
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .ring-gold {
+    --tw-ring-color: oklch(var(--primary));
+    --tw-ring-offset-width: 2px;
+    --tw-ring-offset-color: oklch(var(--background));
+  }
+  .ring-silver {
+    --tw-ring-color: oklch(var(--muted-foreground));
+    --tw-ring-offset-width: 2px;
+    --tw-ring-offset-color: oklch(var(--background));
+  }
+  .ring-bronze {
+    --tw-ring-color: oklch(var(--accent));
+    --tw-ring-offset-width: 2px;
+    --tw-ring-offset-color: oklch(var(--background));
+  }
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .badge-gold {
+    background: var(--gradient-primary);
+    color: oklch(var(--primary-foreground));
+  }
+  .badge-silver {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--muted-foreground)),
+      oklch(var(--muted))
+    );
+    color: oklch(var(--foreground));
+  }
+  .badge-bronze {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--accent)),
+      oklch(var(--primary))
+    );
+    color: oklch(var(--accent-foreground));
+  }
+}

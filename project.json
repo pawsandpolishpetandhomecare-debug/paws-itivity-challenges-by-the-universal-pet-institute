@@ -1,0 +1,21 @@
+{
+  "overview": "A step-tracking and fitness challenge PWA for dog walkers with offline support, custom branding, and Google Play Store readiness.",
+  "features": [
+    "PWA with offline caching and automatic sync",
+    "Custom app icons and splash screens",
+    "Install-to-home-screen support",
+    "Trusted Web Activity for Google Play Store",
+    "Network status indicator",
+    "Consistent Paws-itivity Challenges branding"
+  ],
+  "category": "fitness-app",
+  "tags": [
+    "pwa",
+    "offline",
+    "fitness",
+    "dog-walking",
+    "challenges",
+    "google-play"
+  ],
+  "last_updated": "2026-06-25T07:41:17.124Z"
+}
